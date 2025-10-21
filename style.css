@@ -300,3 +300,93 @@ ul {
 .example-2 .icon-content a[data-social="youtube"]~.tooltip {
   background-color: #ff0000;
 }
+
+/* HAMBURGER BASE STYLE */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 25px;
+  height: 18px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.hamburger div {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+/* TOGGLE ANIMATION */
+.hamburger.active div:nth-child(1) {
+  transform: rotate(45deg) translateY(6px);
+}
+
+.hamburger.active div:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active div:nth-child(3) {
+  transform: rotate(-45deg) translateY(-6px);
+}
+
+/* SMALL SLIDE MENU FOR MOBILE */
+.pages {
+  display: flex;
+  gap: 15px;
+}
+
+@media (max-width: 900px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+    height: auto;
+  }
+
+  .hero-image {
+    justify-content: center;
+    left: 0;
+  }
+
+  .hero-image img {
+    width: 280px;
+    height: auto;
+  }
+
+  .pages {
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    background: rgba(33, 33, 33, 0.95);
+    flex-direction: column;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: none;
+    width: 160px;
+    text-align: left;
+  }
+
+  .pages.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* TABLET SIZE TWEAKS */
+@media (max-width: 1200px) and (min-width: 901px) {
+  .hero-container {
+    padding: 40px;
+  }
+  .hero-image {
+    left: 0;
+  }
+  .hero-image img {
+    max-width: 100%;
+  }
+}

@@ -28,6 +28,12 @@
         <a href="#">Events</a>
         <a href="#">Contact</a>
       </div>
+      <!-- Hamburger Icon -->
+      <div class="hamburger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
       <!-- From Uiverse.io by satyamchaudharydev -->
       <button>
         Sign up
@@ -108,5 +114,16 @@
 
   </div>
 </body>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const pages = document.querySelector('.pages');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    pages.classList.toggle('active');
+  });
+</script>
+
 
 </html>
